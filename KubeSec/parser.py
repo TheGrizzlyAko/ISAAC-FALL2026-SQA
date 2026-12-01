@@ -9,7 +9,8 @@ from ruamel.yaml.scanner import ScannerError
 import json
 #import jsonpath_rw as jp
 # import yaml
-import constants 
+import constants
+import forensics_log
 import pathlib as pl
 import re
 import subprocess
@@ -23,71 +24,91 @@ key_jsonpath_mapping = {}
     
 def checkIfWeirdYAML(yaml_script):
     '''
-    to filter invalid YAMLs such as ./github/workflows/ 
+    to filter invalid YAMLs such as ./github/workflows/
     '''
-    val = False
-    if ( any(x_ in yaml_script for x_ in constants.WEIRD_PATHS  ) ):
-        val = True 
-    return val 
+    forensics_log.log_enter("parser.checkIfWeirdYAML", forensics_log.describe(yaml_script))
+    try:
+        val = False
+        if ( any(x_ in yaml_script for x_ in constants.WEIRD_PATHS  ) ):
+            val = True
+        return val
+    except Exception as e_:
+        forensics_log.log_error("parser.checkIfWeirdYAML", e_)
+        raise
 
 
 def keyMiner(dic_, value):
   '''
   If you give a value, then this function gets the corresponding key, and the keys that call the key 
   i.e. the whole hierarchy
-  Returns None if no value is found  
+  Returns None if no value is found
   '''
-  if dic_ == value:
-    return [dic_]
-  elif isinstance(dic_, dict):
-    for k, v in dic_.items():
-      p = keyMiner(v, value)
-      if p:
-        return [k] + p
-  elif isinstance(dic_, list):
-    lst = dic_
-    for i in range(len(lst)):
-      p = keyMiner(lst[i], value)
-      if p:
-        return [str(i)] + p
+  forensics_log.log_enter("parser.keyMiner", forensics_log.describe(dic_))
+  try:
+    if dic_ == value:
+      return [dic_]
+    elif isinstance(dic_, dict):
+      for k, v in dic_.items():
+        p = keyMiner(v, value)
+        if p:
+          return [k] + p
+    elif isinstance(dic_, list):
+      lst = dic_
+      for i in range(len(lst)):
+        p = keyMiner(lst[i], value)
+        if p:
+          return [str(i)] + p
+  except Exception as e_:
+    forensics_log.log_error("parser.keyMiner", e_)
+    raise
 
 
 
 def getKeyRecursively(  dict_, list2hold,  depth_ = 0  ) :
     '''
-    gives you ALL keys in a regular/nested dictionary 
+    gives you ALL keys in a regular/nested dictionary
     '''
-    if  isinstance(dict_, dict) :
-        # for key_, val_ in sorted(dict_.items(), key=lambda x: x[0]):    
-        for key_, val_ in sorted(dict_.items(), key = lambda x: x[0] if ( isinstance(x[0], str) ) else str(x[0])  ):    
-            if isinstance(val_, dict):
-                list2hold.append( (key_, depth_) )
-                depth_ += 1 
-                getKeyRecursively( val_, list2hold,  depth_ ) 
-            elif isinstance(val_, list):
-                for listItem in val_:
-                        if( isinstance( listItem, dict ) ):
-                            list2hold.append( (key_, depth_) )
-                            depth_ += 1 
-                            getKeyRecursively( listItem, list2hold,  depth_ )     
-            else: 
-                list2hold.append( (key_, depth_) ) 
-    #print(list2hold)               
+    forensics_log.log_enter("parser.getKeyRecursively", forensics_log.describe(dict_))
+    try:
+        if  isinstance(dict_, dict) :
+            # for key_, val_ in sorted(dict_.items(), key=lambda x: x[0]):
+            for key_, val_ in sorted(dict_.items(), key = lambda x: x[0] if ( isinstance(x[0], str) ) else str(x[0])  ):
+                if isinstance(val_, dict):
+                    list2hold.append( (key_, depth_) )
+                    depth_ += 1
+                    getKeyRecursively( val_, list2hold,  depth_ )
+                elif isinstance(val_, list):
+                    for listItem in val_:
+                            if( isinstance( listItem, dict ) ):
+                                list2hold.append( (key_, depth_) )
+                                depth_ += 1
+                                getKeyRecursively( listItem, list2hold,  depth_ )
+                else:
+                    list2hold.append( (key_, depth_) )
+        #print(list2hold)
+    except Exception as e_:
+        forensics_log.log_error("parser.getKeyRecursively", e_)
+        raise
 
 def getValuesRecursively(  dict_   ) :
     '''
-    gives you ALL values in a regular/nested dictionary 
+    gives you ALL values in a regular/nested dictionary
     '''
-    if  isinstance(dict_, dict) :
-        for val_ in dict_.values():
-            yield from getValuesRecursively(val_) 
-            #print(val_)
-    elif isinstance(dict_, list):
-        for v_ in dict_:
-            yield from getValuesRecursively(v_)
-            #print(v_)
-    else: 
-        yield dict_ 
+    forensics_log.log_enter("parser.getValuesRecursively", forensics_log.describe(dict_))
+    try:
+        if  isinstance(dict_, dict) :
+            for val_ in dict_.values():
+                yield from getValuesRecursively(val_)
+                #print(val_)
+        elif isinstance(dict_, list):
+            for v_ in dict_:
+                yield from getValuesRecursively(v_)
+                #print(v_)
+        else:
+            yield dict_
+    except Exception as e_:
+        forensics_log.log_error("parser.getValuesRecursively", e_)
+        raise
 
 
 def checkIfValidK8SYaml(path2yaml):
@@ -112,19 +133,24 @@ def checkIfValidK8SYaml(path2yaml):
 def getValsFromKey(dict_, target, list_holder  ):
     '''
     If you give a key, then this function gets the corresponding values 
-    Multiple values are returned if there are keys with the same name  
-    '''    
-    if ( isinstance( dict_, dict ) ):
-        for key, value in dict_.items():
-            # print( key, len(key) , target, len( target ), value  )
-            if key == target:
-                list_holder.append( value )
-            else: 
-                if isinstance(value, dict):
-                    getValsFromKey(value, target, list_holder)
-                elif isinstance(value, list):
-                    for ls in value:
-                        getValsFromKey(ls, target, list_holder)
+    Multiple values are returned if there are keys with the same name
+    '''
+    forensics_log.log_enter("parser.getValsFromKey", forensics_log.describe(dict_))
+    try:
+        if ( isinstance( dict_, dict ) ):
+            for key, value in dict_.items():
+                # print( key, len(key) , target, len( target ), value  )
+                if key == target:
+                    list_holder.append( value )
+                else:
+                    if isinstance(value, dict):
+                        getValsFromKey(value, target, list_holder)
+                    elif isinstance(value, list):
+                        for ls in value:
+                            getValsFromKey(ls, target, list_holder)
+    except Exception as e_:
+        forensics_log.log_error("parser.getValsFromKey", e_)
+        raise
 
 def checkIfValidHelm(path_script):
     val_ret = False 

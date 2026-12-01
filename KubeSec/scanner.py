@@ -3,10 +3,11 @@ Akond Rahman
 May 03, 2021 
 Code to detect security anti-patterns 
 '''
-import parser 
-import constants 
-import graphtaint 
-import os 
+import parser
+import constants
+import graphtaint
+import forensics_log
+import os
 import pandas as pd 
 import numpy as np
 import json
@@ -70,9 +71,10 @@ def getYAMLFiles(path_to_dir):
                valid_.append(full_p_file)
     return valid_ 
 
-def isValidUserName(uName): 
+def isValidUserName(uName):
+    forensics_log.log_enter("scanner.isValidUserName", forensics_log.describe(uName))
     valid = True
-    if (isinstance( uName , str)  ): 
+    if (isinstance( uName , str)  ):
         if( any(z_ in uName for z_ in constants.FORBIDDEN_USER_NAMES )   ): 
             valid = False   
         else: 
@@ -81,9 +83,10 @@ def isValidUserName(uName):
         valid = False   
     return valid
 
-def isValidPasswordName(pName): 
+def isValidPasswordName(pName):
+    forensics_log.log_enter("scanner.isValidPasswordName", forensics_log.describe(pName))
     valid = True
-    if (isinstance( pName , str)  ): 
+    if (isinstance( pName , str)  ):
         if( any(z_ in pName for z_ in constants.FORBIDDEN_PASS_NAMES) )  : 
             valid = False  
         else: 
@@ -92,8 +95,9 @@ def isValidPasswordName(pName):
         valid = False               
     return valid
 
-def isValidKey(keyName): 
-    valid = False 
+def isValidKey(keyName):
+    forensics_log.log_enter("scanner.isValidKey", forensics_log.describe(keyName))
+    valid = False
     if ( isinstance( keyName, str )  ):
         if( any(z_ in keyName for z_ in constants.LEGIT_KEY_NAMES ) ) : 
             valid = True   
@@ -104,7 +108,8 @@ def isValidKey(keyName):
     return valid    
 
 def checkIfValidSecret(single_config_val):
-    flag2Ret = False 
+    forensics_log.log_enter("scanner.checkIfValidSecret", forensics_log.describe(single_config_val))
+    flag2Ret = False
     # print(type( single_config_val ), single_config_val  )
     if ( isinstance( single_config_val, str ) ):
         single_config_val = single_config_val.lower()

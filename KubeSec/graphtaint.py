@@ -4,8 +4,9 @@ May 04, 2021
 Construct taint graphs based on weakness types 
 '''
 import constants
-import parser 
-import os 
+import parser
+import forensics_log
+import os
 from itertools import combinations
 
 def getYAMLFiles(path_to_dir):
@@ -18,12 +19,17 @@ def getYAMLFiles(path_to_dir):
                valid_.append(full_p_file)
     return valid_ 
 
-def constructHelmString(hiera_tuple): 
-    str2ret  = constants.YAML_SKIPPING_TEXT 
-    upper_key, key, _ = hiera_tuple 
-    if ( upper_key != key  ):
-        str2ret =   constants.DOT_SYMBOL +  constants.HELM_VALUE_KW + constants.DOT_SYMBOL + upper_key + constants.DOT_SYMBOL + key 
-    return str2ret 
+def constructHelmString(hiera_tuple):
+    forensics_log.log_enter("graphtaint.constructHelmString", forensics_log.describe(hiera_tuple))
+    try:
+        str2ret  = constants.YAML_SKIPPING_TEXT
+        upper_key, key, _ = hiera_tuple
+        if ( upper_key != key  ):
+            str2ret =   constants.DOT_SYMBOL +  constants.HELM_VALUE_KW + constants.DOT_SYMBOL + upper_key + constants.DOT_SYMBOL + key
+        return str2ret
+    except Exception as e_:
+        forensics_log.log_error("graphtaint.constructHelmString", e_)
+        raise
 
 def getHelmTemplateContent( templ_dir ):
     template_content_dict = {}
