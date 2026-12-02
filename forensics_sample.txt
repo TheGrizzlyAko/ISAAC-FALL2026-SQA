@@ -1,0 +1,40 @@
+2026-12-01T15:02:56-0600 | scanner.isValidUserName | ENTER | type=str len=0
+2026-12-01T15:02:56-0600 | scanner.isValidPasswordName | ENTER | type=str len=0
+2026-12-01T15:02:56-0600 | scanner.isValidKey | ENTER | type=str len=0
+2026-12-01T15:02:56-0600 | scanner.checkIfValidSecret | ENTER | type=str len=0
+2026-12-01T15:02:56-0600 | parser.checkIfWeirdYAML | ENTER | type=str len=0
+2026-12-01T15:02:56-0600 | graphtaint.constructHelmString | ENTER | type=str len=0
+2026-12-01T15:02:56-0600 | graphtaint.constructHelmString | ERROR | ValueError: not enough values to unpack (expected 3, got 0)
+2026-12-01T15:02:56-0600 | scanner.isValidUserName | ENTER | type=str len=1
+2026-12-01T15:02:56-0600 | scanner.isValidPasswordName | ENTER | type=str len=1
+2026-12-01T15:02:56-0600 | scanner.isValidKey | ENTER | type=str len=1
+2026-12-01T15:02:56-0600 | scanner.checkIfValidSecret | ENTER | type=str len=1
+2026-12-01T15:02:56-0600 | parser.checkIfWeirdYAML | ENTER | type=str len=1
+2026-12-01T15:02:56-0600 | graphtaint.constructHelmString | ENTER | type=str len=1
+2026-12-01T15:02:56-0600 | graphtaint.constructHelmString | ERROR | ValueError: not enough values to unpack (expected 3, got 1)
+2026-12-01T15:02:56-0600 | scanner.isValidUserName | ENTER | type=str len=1
+2026-12-01T15:02:56-0600 | scanner.isValidPasswordName | ENTER | type=str len=1
+2026-12-01T15:02:56-0600 | scanner.isValidKey | ENTER | type=str len=1
+2026-12-01T15:02:56-0600 | scanner.checkIfValidSecret | ENTER | type=str len=1
+2026-12-01T15:02:56-0600 | parser.checkIfWeirdYAML | ENTER | type=str len=1
+2026-12-01T15:02:56-0600 | graphtaint.constructHelmString | ENTER | type=str len=1
+2026-12-01T15:02:56-0600 | graphtaint.constructHelmString | ERROR | ValueError: not enough values to unpack (expected 3, got 1)
+2026-12-01T15:02:56-0600 | scanner.isValidUserName | ENTER | type=str len=100000
+2026-12-01T15:02:56-0600 | scanner.isValidPasswordName | ENTER | type=str len=100000
+2026-12-01T15:02:56-0600 | scanner.isValidKey | ENTER | type=str len=100000
+2026-12-01T15:02:56-0600 | scanner.checkIfValidSecret | ENTER | type=str len=100000
+2026-12-01T15:02:56-0600 | parser.checkIfWeirdYAML | ENTER | type=str len=100000
+2026-12-01T15:02:56-0600 | graphtaint.constructHelmString | ENTER | type=str len=100000
+2026-12-01T15:02:56-0600 | graphtaint.constructHelmString | ERROR | ValueError: too many values to unpack (expected 3)
+2026-12-01T15:02:56-0600 | scanner.isValidUserName | ENTER | type=str len=4
+2026-12-01T15:02:56-0600 | scanner.isValidPasswordName | ENTER | type=str len=4
+2026-12-01T15:02:56-0600 | scanner.isValidKey | ENTER | type=str len=4
+2026-12-01T15:02:56-0600 | scanner.checkIfValidSecret | ENTER | type=str len=4
+2026-12-01T15:02:56-0600 | parser.checkIfWeirdYAML | ENTER | type=str len=4
+2026-12-01T15:02:56-0600 | graphtaint.constructHelmString | ENTER | type=str len=4
+2026-12-01T15:02:56-0600 | graphtaint.constructHelmString | ERROR | ValueError: too many values to unpack (expected 3)
+2026-12-01T15:02:56-0600 | scanner.isValidUserName | ENTER | type=str len=4
+2026-12-01T15:02:56-0600 | scanner.isValidPasswordName | ENTER | type=str len=4
+2026-12-01T15:02:56-0600 | scanner.isValidKey | ENTER | type=str len=4
+2026-12-01T15:02:56-0600 | scanner.checkIfValidSecret | ENTER | type=str len=4
+2026-12-01T15:02:56-0600 | parser.checkIfWeirdYAML | ENTER | type=str len=4
